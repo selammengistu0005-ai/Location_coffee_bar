@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Coffee Bar | Bahir Dar</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav>
+        <div class="logo" onclick="navigate('home')">Location.</div>
+        <div class="nav-links">
+            <a onclick="navigate('home')">Home</a>
+            <a onclick="navigate('menu')">Menu</a>
+        </div>
+    </nav>
+
+    <main id="home" class="page-section active">
+        <header class="hero">
+            <h1>Location Coffee Bar</h1>
+            <p>Fresh coffee, delicious cakes, and refreshing drinks in the heart of Bahir Dar.</p>
+        </header>
+
+        <section class="container">
+            <h2 class="section-title">Featured Creations</h2>
+            <div class="menu-grid">
+                
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=500&q=80" alt="Cappuccino" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Cappuccino</h3>
+                        <p class="card-desc">Rich espresso poured over heavily frothed milk.</p>
+                        <p class="card-price">70 ETB</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=500&q=80" alt="Latte" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Classic Latte</h3>
+                        <p class="card-desc">Smooth espresso balanced with steamed sweet milk.</p>
+                        <p class="card-price">80 ETB</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1510972527921-ce6c2a41463e?auto=format&fit=crop&w=500&q=80" alt="Espresso" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Espresso</h3>
+                        <p class="card-desc">A pure, concentrated shot of our dark roast.</p>
+                        <p class="card-price">50 ETB</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80" alt="Vanilla Latte" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Vanilla Latte</h3>
+                        <p class="card-desc">Our classic latte infused with natural vanilla bean.</p>
+                        <p class="card-price">150 ETB</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=500&q=80" alt="Mocha" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Mocha</h3>
+                        <p class="card-desc">Espresso blended with rich chocolate and steamed milk.</p>
+                        <p class="card-price">95 ETB</p>
+                    </div>
+                </div>
+
+                <div class="card explore-card">
+                    <h3>Explore More</h3>
+                    <button class="btn" onclick="navigate('menu')">View Full Menu</button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <main id="menu" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Our Full Menu</h2>
+            
+            <h3 class="menu-category-title">Coffee</h3>
+            <div class="menu-grid" id="grid-coffee"></div>
+
+            <h3 class="menu-category-title">Cakes & Pastries</h3>
+            <div class="menu-grid" id="grid-cakes"></div>
+
+            <h3 class="menu-category-title">Fresh Juices</h3>
+            <div class="menu-grid" id="grid-juices"></div>
+        </div>
+    </main>
+
+    <footer>
+        <h4>Location Coffee Bar</h4>
+        <p>Bahir Dar, Ethiopia</p>
+        <p class="footer-contact">Contact Us: <a href="tel:0928340013">0928340013</a></p>
+        
+        <div class="social-links">
+            <a href="#" target="_blank">Instagram</a>
+            <a href="#" target="_blank">TikTok</a>
+            <a href="#" target="_blank">Facebook</a>
+        </div>
+
+        <p style="margin-top: 1.5rem; font-size: 0.8rem;">&copy; <span id="year"></span> Location Coffee Bar. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM VARIABLES & REFERENCE FRAMES
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --bg-color: #fdfbf7;
+    --cream: #f4eee0;
+    --light-beige: #e8dcc4;
+    --soft-brown: #8b5e3c;
+    --dark-brown: #5c3a21;
+    --charcoal: #2c2c2c;
+    --text-main: #333333;
+    
+    /* Glassmorphism Design Tokens */
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    
+    /* Structural Reference Frames (Relative to Root Size / Viewport) */
+    --container-max-width: 75rem; /* Equivalent to 1200px for desktop scaling */
+    --nav-height: 5rem;
+    --radius-large: 1.25rem;
+    --radius-xlarge: 1.875rem;
+    --radius-round: 3.125rem;
+    
+    /* Animations & Shadows */
+    --shadow-soft: 0 0.5rem 2rem rgba(139, 94, 60, 0.08);
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ==========================================================================
+   2. MOBILE-FIRST RESET & CORE STYLES
+   ========================================================================== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Prevents default tap highlight colors on mobile devices */
+    -webkit-tap-highlight-color: transparent; 
+}
+
+html {
+    font-size: 100%; /* Adapts cleanly to user's system font-size preferences */
+    scroll-behavior: smooth;
+    height: -webkit-fill-available; /* Fixes layout sizing bugs on iOS Safari */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100dvh; /* Dynamic Viewport Height prevents mobile address bar layout jumps */
+    position: relative;
+    /* Optimizes font rendering for modern screen profiles */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   3. ABSTRACT VISUAL BACKGROUND (FLUID MESH)
+   ========================================================================== */
+.bg-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    filter: blur(5rem);
+    opacity: 0.6;
+    border-radius: 50%;
+    animation: floatingMesh 20s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    top: -10vw;
+    left: -10vw;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, var(--cream), transparent);
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    bottom: -15vw;
+    right: -10vw;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, var(--light-beige), transparent);
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    top: 35dvh;
+    left: 55vw;
+    width: 35vw;
+    height: 35vw;
+    background: radial-gradient(circle, rgba(139, 94, 60, 0.12), transparent);
+    animation-delay: -10s;
+}
+
+@keyframes floatingMesh {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    50% { transform: translate(4vw, -6dvh) scale(1.08) rotate(90deg); }
+    100% { transform: translate(-2vw, 3dvh) scale(0.92) rotate(180deg); }
+}
+
+/* ==========================================================================
+   4. STICKY GLASSMORPHIC NAVIGATION
+   ========================================================================== */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--nav-height);
+    /* Safe-area horizontal padding handles edge-to-edge screens like iPhone notches */
+    padding: 0 max(5%, env(safe-area-inset-left)) 0 max(5%, env(safe-area-inset-right));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(253, 251, 247, 0.75);
+    /* Dual implementation preserves glass blur effect on iOS/Mac Safari profiles */
+    -webkit-backdrop-filter: blur(1rem);
+    backdrop-filter: blur(1rem);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    transition: var(--transition-smooth);
+}
+
+.logo {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    letter-spacing: -0.04em;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--charcoal);
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover {
+    color: var(--soft-brown);
+}
+
+/* ==========================================================================
+   5. SINGLE PAGE ARCHITECTURE SECTIONS
+   ========================================================================== */
+.page-section {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+    min-height: calc(100dvh - var(--nav-height));
+    padding-top: var(--nav-height);
+}
+
+.page-section.active {
+    display: block;
+    opacity: 1;
+}
+
+.container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 3rem max(5%, env(safe-area-inset-left)) 4rem max(5%, env(safe-area-inset-right));
+}
+
+/* ==========================================================================
+   6. PREMIUM HERO SECTION
+   ========================================================================== */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 55dvh;
+    position: relative;
+    border-radius: var(--radius-xlarge);
+    margin: 1.5rem max(5%, env(safe-area-inset-left)) 0 max(5%, env(safe-area-inset-right));
+    overflow: hidden;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(1.25rem);
+    backdrop-filter: blur(1.25rem);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-soft);
+    padding: 3rem 1.5rem;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    opacity: 0.12;
+    z-index: -1;
+}
+
+.hero h1 {
+    /* Fluid typography scales organically based on current screen size widths */
+    font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+    color: var(--charcoal);
+    margin-bottom: 0.85rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.hero p {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: var(--dark-brown);
+    max-width: 38rem;
+    font-weight: 400;
+}
+
+/* ==========================================================================
+   7. ADAPTIVE BENTO GRID & PREMIUM CARD ARCHITECTURE
+   ========================================================================== */
+.section-title {
+    text-align: center;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: 2.5rem;
+    color: var(--charcoal);
+    letter-spacing: -0.02em;
+}
+
+.menu-grid {
+    display: grid;
+    gap: 1.5rem;
+    /* Modern Auto-Fit Grid makes columns wrap logically on variable mobile hardware natively */
+    grid-template-columns: repeat(var(--grid-columns, 4), 1fr);
+}
+
+.card {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(0.75rem);
+    backdrop-filter: blur(0.75rem);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-large);
+    padding: 0.85rem;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-0.5rem);
+    box-shadow: 0 1rem 2rem rgba(139, 94, 60, 0.14);
+}
+
+.card-img-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.875rem;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    background-color: var(--cream);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.card:hover img {
+    transform: scale(1.06);
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 0 0.25rem;
+}
+
+.card-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 0.35rem;
+}
+
+.card-desc {
+    font-size: 0.875rem;
+    color: #555555;
+    margin-bottom: 1.25rem;
+    flex-grow: 1;
+}
+
+.card-price {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--soft-brown);
+    text-align: right;
+    margin-top: auto;
+}
+
+/* Explore More Special Card Variations */
+.explore-card {
+    background: linear-gradient(135deg, var(--light-beige), var(--cream));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 1px solid rgba(139, 94, 60, 0.18);
+    padding: 2rem 1rem;
+}
+
+.explore-card h3 {
+    font-size: 1.35rem;
+    color: var(--charcoal);
+    margin-bottom: 1.25rem;
+}
+
+.btn {
+    background-color: var(--charcoal);
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem 1.75rem;
+    border-radius: var(--radius-round);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn:hover {
+    background-color: var(--soft-brown);
+    transform: scale(1.04);
+}
+
+/* ==========================================================================
+   8. MENU CATEGORY LAYOUT BREAKS
+   ========================================================================== */
+.menu-category-title {
+    font-size: 1.65rem;
+    color: var(--charcoal);
+    margin: 3.5rem 0 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--light-beige);
+    letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   9. MINIMAL FOOTER WITH SAFE AREAL PADDINGS
+   ========================================================================== */
+footer {
+    text-align: center;
+    padding: 3rem max(5%, env(safe-area-inset-left)) calc(3rem + env(safe-area-inset-bottom)) max(5%, env(safe-area-inset-right));
+    margin-top: 4rem;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(0.75rem);
+    backdrop-filter: blur(0.75rem);
+    border-top: 1px solid var(--glass-border);
+}
+
+footer h4 {
+    color: var(--charcoal);
+    font-size: 1.15rem;
+    margin-bottom: 0.35rem;
+}
+
+footer p {
+    color: #666666;
+    font-size: 0.875rem;
+}
+
+.footer-contact {
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+.footer-contact a {
+    color: var(--soft-brown);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-contact a:hover {
+    text-decoration: underline;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.75rem;
+    margin-top: 1.5rem;
+}
+
+.social-links a {
+    color: var(--charcoal);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.social-links a:hover {
+    color: var(--soft-brown);
+    transform: translateY(-0.125rem);
+}
+
+/* ==========================================================================
+   10. TARGETED RESPONSIVE LAYOUT MATRIX
+   ========================================================================== */
+/* Desktop Layout Frame */
+@media (min-width: 64.0625rem) {
+    :root {
+        --grid-columns: 4;
+    }
+}
+
+/* Medium Tablets & Horizontal Mobile Viewports */
+@media (max-width: 64rem) {
+    :root {
+        --grid-columns: 3;
+    }
+    .container {
+        padding: 2rem 5% 3rem 5%;
+    }
+}
+
+/* Standard Mobile Layout Frame */
+@media (max-width: 48rem) {
+    :root {
+        --grid-columns: 2;
+    }
+    .hero {
+        margin: 1rem 1rem 0 1rem;
+        padding: 2.5rem 1rem;
+    }
+    .menu-grid {
+        gap: 1rem; /* Compact layout spacing for easy thumb-scrolling */
+    }
+    .card {
+        padding: 0.65rem;
+    }
+}
+
+/* Ultra-Compact Smartphone Styles (Screens under 360px wide) */
+@media (max-width: 22.5rem) {
+    :root {
+        --grid-columns: 2; /* Maintains strict side-by-side bento layout symmetry */
+    }
+    .card-title {
+        font-size: 1rem;
+    }
+    .card-desc {
+        display: none; /* Safely hides text descriptions on tiny phone viewports to prevent awkward card heights */
+    }
+    .social-links {
+        gap: 1rem;
+    }
+}
